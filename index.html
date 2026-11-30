@@ -29,6 +29,8 @@ h3{font-size:17px;font-weight:800;margin:0 0 8px}
 .leg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
 .leg div{background:var(--card);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.4}
 .leg b{display:block;font-size:15px;margin-bottom:2px}
+.leg.ind{grid-template-columns:repeat(2,minmax(0,1fr))}.leg.ind div{border-left:4px solid var(--ok)}
+.step{margin:14px 0 0;max-width:90ch}
 .leg small{color:var(--mut);font-size:13px}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
 .filters{display:grid;gap:14px;align-content:start}
@@ -83,7 +85,7 @@ tr.det td{background:var(--bg);font-size:14px;color:var(--mut);cursor:default}
 [hidden]{display:none!important}
 @media(max-width:1000px){.dif.evo{grid-template-columns:minmax(0,1fr)}.leg{grid-template-columns:repeat(2,minmax(0,1fr))}.dif{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.evf{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{grid-template-columns:minmax(0,1fr)}.nums.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.bars{grid-template-columns:minmax(0,1fr)}.cbar{grid-template-columns:minmax(0,1fr) 6.5em}.cbar .t{grid-column:1/-1;grid-row:2}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr.det td{padding-inline-start:0}.stack tr.det td::before{display:none}}
+@media(max-width:600px){.leg,.leg.ind{grid-template-columns:minmax(0,1fr)}.bars{grid-template-columns:minmax(0,1fr)}.cbar{grid-template-columns:minmax(0,1fr) 6.5em}.cbar .t{grid-column:1/-1;grid-row:2}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr.det td{padding-inline-start:0}.stack tr.det td::before{display:none}}
 @media(prefers-reduced-motion:no-preference){.meter i,.bar .t i{transition:width .35s ease}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -99,7 +101,8 @@ tr.det td{background:var(--bg);font-size:14px;color:var(--mut);cursor:default}
 <a href="#dificuldades" data-v="dificuldades">Maiores dificuldades</a>
 <a href="#evolucao" data-v="evolucao">Evolução 2026 × 2027</a>
 </nav>
-<h2 style="margin-top:20px;font-size:17px">Legenda das condicionalidades (art. 14, § 1º, da Lei nº 14.113/2020)</h2>
+<h2 style="margin-top:20px;font-size:17px">Como funciona a complementação VAAR: duas etapas</h2>
+<p class="step"><b>Etapa 1 · Habilitação.</b> O ente precisa cumprir as cinco condicionalidades de gestão (art. 14, § 1º, da Lei nº 14.113/2020). Quem cumpre todas é <b>habilitado</b>.</p>
 <div class="leg">
 <div><b>I · Gestão escolar</b>Provimento do cargo de gestor escolar por critérios técnicos de mérito e desempenho, ou por escolha com participação da comunidade escolar entre candidatos aprovados em avaliação de mérito e desempenho.</div>
 <div><b>II · Participação no Saeb</b>Participação de pelo menos 80% dos estudantes de cada ano escolar avaliado nos exames nacionais do Sistema Nacional de Avaliação da Educação Básica.</div>
@@ -107,7 +110,12 @@ tr.det td{background:var(--bg);font-size:14px;color:var(--mut);cursor:default}
 <div><b>IV · Regime de colaboração</b>Regime de colaboração entre Estado e municípios formalizado na legislação estadual e em execução (art. 158, parágrafo único, II, da Constituição Federal).</div>
 <div><b>V · Currículo e BNCC</b>Referenciais curriculares alinhados à Base Nacional Comum Curricular, aprovados nos termos do respectivo sistema de ensino.</div>
 </div>
-<p class="note" style="margin-top:8px"><small>Síntese elaborada a partir do texto da lei; para uso oficial, consulte a redação integral no portal do Planalto.</small></p>
+<p class="step"><b>Etapa 2 · Benefício.</b> O ente habilitado precisa evoluir em ao menos um de dois indicadores de resultado, que não fazem parte das condicionalidades. Quem evolui em pelo menos um deles é <b>beneficiário</b>; quem não evolui em nenhum fica <b>só habilitado</b> e não recebe o VAAR.</p>
+<div class="leg ind">
+<div><b>Indicador de atendimento</b>Mede a permanência dos estudantes, isto é, a redução do abandono escolar. O ente evolui quando mantém ou aumenta sua taxa de permanência em relação ao ano anterior; pequenas quedas, dentro de uma margem que depende do porte da rede, são toleradas.</div>
+<div><b>Indicador de aprendizagem com redução das desigualdades</b>Mede a evolução dos resultados dos estudantes no Saeb, ponderados pela taxa de participação nos exames e por uma medida de equidade de aprendizagem. Não se confunde com a condicionalidade III: esta exige não ampliar as desigualdades, enquanto o indicador avalia a melhora dos resultados.</div>
+</div>
+<p class="note" style="margin-top:8px"><small>Síntese elaborada a partir da Lei nº 14.113/2020 e das notas técnicas do Inep sobre os indicadores do VAAR; para uso oficial, consulte os textos integrais.</small></p>
 </div>
 </header>
 
